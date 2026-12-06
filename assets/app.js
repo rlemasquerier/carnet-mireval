@@ -40,7 +40,7 @@ function renderHero() {
 }
 
 function renderWeeks() {
-  const now = currentWeekIndex(plan);
+  const now = plan.weeks.findIndex((w) => { const t = new Date(); const st = parseDate(w.start); return t >= st && t < new Date(st.getFullYear(), st.getMonth(), st.getDate() + 7); });
   $('weeks').innerHTML = plan.weeks
     .map((w, i) => `
       <button class="wk ${i === weekIdx ? 'active' : ''} ${i === now ? 'now' : ''}" data-i="${i}">
