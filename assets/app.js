@@ -1,21 +1,24 @@
+import { loadDone, setDone, clearDone, shared } from './status.js';
 import { esc, weekRange, profileSvg, zoneOf, ZONES, currentWeekIndex, daysUntil, parseDate, fmtDay, stepMinutes, flattenSteps } from './common.js';
 
-const DONE_KEY = 'carnet:done:v1';
 const $ = (id) => document.getElementById(id);
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 let plan;
 let weekIdx = 0;
-let done = load();
+let done = {};
 
-function load() {
-  try { return JSON.parse(localStorage.getItem(DONE_KEY)) || {}; } catch { return {}; }
-}
-function save() { localStorage.setItem(DONE_KEY, JSON.stringify(done)); }
-function toggle(id) {
-  if (done[id]) delete done[id]; else done[id] = new Date().toISOString();
-  save();
+async function toggle(id) {
+  const was = done[id];
+  if (was) delete done[id]; else done[id] = new Date().toISOString();
   render();
+  try {
+    if (was) await clearDone(id); else await setDone(id, done[id]);
+  } catch (err) {
+    if (was) done[id] = was; else delete done[id];
+    render();
+    alert(`Impossible d'enregistrer (${err.message}). Vérifie la connexion et réessaie.`);
+  }
 }
 
 function allSessions() { return plan.weeks.flatMap((w) => w.sessions); }
@@ -118,7 +121,7 @@ function openSession(id) {
       <button class="cta ${isDone ? 'is-done' : ''}" data-toggle="${esc(s.id)}">${isDone ? '✓ Faite · annuler' : 'Marquer comme faite'}</button>
     </div>`;
   sheet.querySelector('.close').onclick = () => sheet.close();
-  sheet.querySelector('.cta').onclick = () => { toggle(s.id); openSession(s.id); };
+  sheet.querySelector('.cta').onclick = async () => { const p = toggle(s.id); openSession(s.id); await p; openSession(s.id); };
   if (!sheet.open) sheet.showModal();
 }
 
@@ -151,6 +154,9 @@ function bind() {
 async function main() {
   const res = await fetch(`plan.json?t=${Date.now()}`, { cache: 'no-store' });
   plan = await res.json();
+  try { done = await loadDone(); } catch (err) { console.error(err); }
+  if (!shared) document.querySelector('.foot').textContent = 'Les séances cochées sont gardées sur cet appareil.';
+  else document.querySelector('.foot').textContent = 'Les séances cochées sont synchronisées.';
   weekIdx = currentWeekIndex(plan);
   bind();
   render();

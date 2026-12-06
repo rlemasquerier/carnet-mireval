@@ -1,3 +1,4 @@
+import { loadDone } from './status.js';
 import { esc, weekRange, profileSvg, addDays, parseDate } from './common.js';
 
 const $ = (id) => document.getElementById(id);
@@ -8,6 +9,7 @@ let plan = null;
 let sha = null; // sha de plan.json sur GitHub (null = mode hors ligne)
 let sel = { type: 'goal' };
 let dirty = false;
+let done = {};
 
 // ---------- GitHub ----------
 function guessRepo() {
@@ -88,7 +90,7 @@ function renderTree() {
     ${plan.weeks.map((w, wi) => `
       <h4><span>S${wi + 1} · ${esc(weekRange(w))}</span></h4>
       <button class="item ${sel.type === 'week' && sel.w === wi ? 'sel' : ''}" data-sel="week" data-w="${wi}">Réglages de la semaine</button>
-      ${w.sessions.map((s, si) => `<button class="item ${sel.type === 'session' && sel.w === wi && sel.s === si ? 'sel' : ''}" data-sel="session" data-w="${wi}" data-s="${si}">${si + 1}. ${esc(s.title)}</button>`).join('')}
+      ${w.sessions.map((s, si) => `<button class="item ${sel.type === 'session' && sel.w === wi && sel.s === si ? 'sel' : ''}" data-sel="session" data-w="${wi}" data-s="${si}">${done[s.id] ? '✓ ' : ''}${si + 1}. ${esc(s.title)}</button>`).join('')}
     `).join('')}
     <h4></h4>
     <button class="btn small" id="add-week">+ Ajouter une semaine</button>`;
@@ -277,6 +279,7 @@ function startEditor(statusText) {
   $('status').textContent = statusText;
   bindEditor();
   render();
+  loadDone().then((d) => { done = d; renderTree(); }).catch(() => {});
 }
 
 // ---------- démarrage ----------

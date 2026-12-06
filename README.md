@@ -10,9 +10,17 @@ Petite SPA statique (HTML/CSS/JS, sans build) pour suivre un plan de 12 semaines
 
 Servi par GitHub Pages depuis la branche `main`, à la racine. Aucun build.
 
-## Séances « faites »
+## Séances « faites » (Supabase)
 
-Elles sont gardées dans le navigateur de la personne qui coche (localStorage), donc par appareil.
+L'état fait / pas fait est stocké dans Supabase, dans la table `session_status`, et partagé entre tous les appareils.
+
+1. Créer un projet gratuit sur [supabase.com](https://supabase.com).
+2. SQL Editor → coller le contenu de `supabase.sql` → Run.
+3. Project Settings → API : copier l'URL du projet et la clé `anon` `public` dans `assets/config.js`.
+
+Si `config.js` est vide, les séances cochées restent dans le navigateur (localStorage). Au premier chargement avec Supabase, les cases déjà cochées sur un appareil y sont envoyées.
+
+La clé anon est publique par conception. Avec les règles de `supabase.sql`, elle permet seulement de lire, cocher et décocher des séances, rien d'autre.
 
 ## Backoffice
 
