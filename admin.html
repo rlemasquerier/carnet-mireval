@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Backoffice · Carnet d'entraînement</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/admin.css">
+</head>
+<body>
+  <header class="bar">
+    <strong>Backoffice</strong>
+    <span id="status" class="status">Non connecté</span>
+    <span class="spacer"></span>
+    <a href="./" target="_blank" rel="noopener">Voir le site ↗</a>
+  </header>
+
+  <section class="connect" id="connect">
+    <h2>Connexion GitHub</h2>
+    <p>Les modifications sont enregistrées en commitant <code>plan.json</code> dans le dépôt. Il faut un <em>fine-grained token</em> limité à ce dépôt, avec la permission <b>Contents : Read and write</b>. Il reste dans ce navigateur uniquement.</p>
+    <div class="row">
+      <label>Dépôt <input id="repo" placeholder="propriétaire/dépôt"></label>
+      <label>Branche <input id="branch" value="main"></label>
+    </div>
+    <label>Token <input id="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+    <label class="inline"><input type="checkbox" id="remember"> Se souvenir du token sur cet appareil</label>
+    <div class="row">
+      <button class="btn primary" id="load">Charger le plan</button>
+      <button class="btn" id="load-local">Travailler hors ligne (plan publié, export JSON)</button>
+    </div>
+    <p class="err" id="connect-err"></p>
+  </section>
+
+  <div class="layout" id="editor" hidden>
+    <aside class="tree" id="tree"></aside>
+    <section class="pane" id="pane"></section>
+  </div>
+
+  <footer class="savebar" id="savebar" hidden>
+    <span id="dirty">Aucune modification</span>
+    <span class="spacer"></span>
+    <button class="btn" id="export">Exporter JSON</button>
+    <button class="btn primary" id="save">Publier</button>
+  </footer>
+
+  <script type="module" src="assets/admin.js"></script>
+</body>
+</html>

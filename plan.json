@@ -1,0 +1,1149 @@
+{
+ "athlete": "",
+ "goal": {
+  "name": "Trail de Mireval",
+  "date": "2027-02-28",
+  "distanceKm": 18,
+  "elevationM": 600,
+  "targetTime": "1h59"
+ },
+ "updatedAt": "2026-12-06",
+ "weeks": [
+  {
+   "number": 1,
+   "start": "2026-12-07",
+   "sessions": [
+    {
+     "id": "w01-s1",
+     "title": "Endurance fondamentale",
+     "key": false,
+     "duration": "35 min",
+     "elevation": "",
+     "description": "Footing à courir 100% en endurance fondamentale. Le rythme doit être confortable. Adapte ton allure à la forme du jour pour que le ressenti de la séance reste vraiment facile.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "35 min à un rythme facile"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w01-s2",
+     "title": "Seuil 60",
+     "key": true,
+     "duration": "47 min",
+     "elevation": "",
+     "description": "Séance de seuil 60' EN COTE où tu vas enchaîner 3 répétitions de 5' à l'allure cible entrecoupées de 4' de footing lent pour récupérer et te laisser le temps de redescendre.",
+     "blocks": [
+      {
+       "label": "Échauffement",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "15 min à un rythme facile"
+        }
+       ]
+      },
+      {
+       "label": "Bloc principal",
+       "repeat": 3,
+       "steps": [
+        {
+         "name": "Seuil 60",
+         "detail": "5 min à un rythme soutenue en côte"
+        },
+        {
+         "name": "Endurance confort",
+         "detail": "4 min de récup. à un rythme détente"
+        }
+       ]
+      },
+      {
+       "label": "Retour au calme",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "5 min de récup. à un rythme facile"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w01-s3",
+     "title": "Sortie longue",
+     "key": true,
+     "duration": "50 min",
+     "elevation": "220 à 260 m",
+     "description": "Sortie longue à courir 100% en endurance fondamentale, comme pour les footings.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "50 min à un rythme facile"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "start": "2026-12-14",
+   "sessions": [
+    {
+     "id": "w02-s1",
+     "title": "Endurance fondamentale",
+     "key": false,
+     "duration": "40 min",
+     "elevation": "",
+     "description": "Footing à courir 100% en endurance fondamentale. Le rythme doit être confortable. Adapte ton allure à la forme du jour pour que le ressenti de la séance reste vraiment facile.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "40 min à un rythme facile"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w02-s2",
+     "title": "Free solo",
+     "key": true,
+     "duration": "53 min",
+     "elevation": "",
+     "description": "Séance de seuil 60' EN COTE où tu vas enchaîner 6 répétitions de 3' à l'allure cible entrecoupées de 2'30 de footing lent pour récupérer et te laisser le temps de redescendre.",
+     "blocks": [
+      {
+       "label": "Échauffement",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "15 min à un rythme facile"
+        }
+       ]
+      },
+      {
+       "label": "Bloc principal",
+       "repeat": 6,
+       "steps": [
+        {
+         "name": "Seuil 60",
+         "detail": "3 min à un rythme soutenue en côte"
+        },
+        {
+         "name": "Endurance confort",
+         "detail": "2:30 min de récup. à un rythme détente"
+        }
+       ]
+      },
+      {
+       "label": "Retour au calme",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "5 min de récup. à un rythme facile"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w02-s3",
+     "title": "Sortie longue",
+     "key": true,
+     "duration": "55 min",
+     "elevation": "230 à 290 m",
+     "description": "Sortie longue à courir 100% en endurance fondamentale, comme pour les footings.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "55 min à un rythme facile"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "start": "2026-12-21",
+   "sessions": [
+    {
+     "id": "w03-s1",
+     "title": "Endurance fondamentale",
+     "key": false,
+     "duration": "40 min",
+     "elevation": "",
+     "description": "Footing à courir 100% en endurance fondamentale. Le rythme doit être confortable. Adapte ton allure à la forme du jour pour que le ressenti de la séance reste vraiment facile.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "40 min à un rythme facile"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w03-s2",
+     "title": "Seuil 60",
+     "key": true,
+     "duration": "55 min",
+     "elevation": "",
+     "description": "Séance de seuil 60' EN COTE où tu vas enchaîner 5 répétitions de 4' à l'allure cible entrecoupées de 3' de footing lent pour récupérer et te laisser le temps de redescendre.",
+     "blocks": [
+      {
+       "label": "Échauffement",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "15 min à un rythme facile"
+        }
+       ]
+      },
+      {
+       "label": "Bloc principal",
+       "repeat": 5,
+       "steps": [
+        {
+         "name": "Seuil 60",
+         "detail": "4 min à un rythme soutenue en côte"
+        },
+        {
+         "name": "Endurance confort",
+         "detail": "3 min de récup. à un rythme détente"
+        }
+       ]
+      },
+      {
+       "label": "Retour au calme",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "5 min de récup. à un rythme facile"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w03-s3",
+     "title": "Sortie longue",
+     "key": true,
+     "duration": "50 min",
+     "elevation": "220 à 260 m",
+     "description": "Sortie longue à courir 100% en endurance fondamentale, comme pour les footings.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "50 min à un rythme facile"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "start": "2026-12-28",
+   "sessions": [
+    {
+     "id": "w04-s1",
+     "title": "Endurance fondamentale",
+     "key": false,
+     "duration": "40 min",
+     "elevation": "",
+     "description": "Footing à courir 100% en endurance fondamentale. Le rythme doit être confortable. Adapte ton allure à la forme du jour pour que le ressenti de la séance reste vraiment facile.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "40 min à un rythme facile"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w04-s2",
+     "title": "Free solo",
+     "key": true,
+     "duration": "58 min",
+     "elevation": "",
+     "description": "Séance de seuil 60' EN COTE où tu vas enchaîner 7 répétitions de 3' (dont la 1ère minute courue à plat) à l'allure cible entrecoupées de 2'30 de footing lent pour récupérer et te laisser le temps de redescendre.",
+     "blocks": [
+      {
+       "label": "Échauffement",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "15 min à un rythme facile"
+        }
+       ]
+      },
+      {
+       "label": "Bloc principal",
+       "repeat": 7,
+       "steps": [
+        {
+         "name": "Seuil 60",
+         "detail": "3 min à un rythme soutenue en côte"
+        },
+        {
+         "name": "Endurance confort",
+         "detail": "2:30 min de récup. à un rythme détente"
+        }
+       ]
+      },
+      {
+       "label": "Retour au calme",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "5 min de récup. à un rythme facile"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w04-s3",
+     "title": "Sortie longue & active",
+     "key": true,
+     "duration": "1h",
+     "elevation": "250 à 310 m",
+     "description": "Sortie longue en EF. Le bloc actif est facultatif (fatigue/blessure) : 4×(5'EA). Récup entre séries et position du bloc en fin de séance indicatives, peuvent ne pas être respectées pour cibler le travail en montée, plat ou descente.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "27 min à un rythme facile"
+        }
+       ]
+      },
+      {
+       "label": "Bloc principal",
+       "repeat": 4,
+       "steps": [
+        {
+         "name": "Endurance active",
+         "detail": "5 min à un rythme modéré"
+        },
+        {
+         "name": "Endurance confort",
+         "detail": "1 min à un rythme détente"
+        }
+       ]
+      },
+      {
+       "label": "Retour au calme",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "9 min de récup. à un rythme facile"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "start": "2027-01-04",
+   "sessions": [
+    {
+     "id": "w05-s1",
+     "title": "Endurance fondamentale",
+     "key": false,
+     "duration": "40 min",
+     "elevation": "",
+     "description": "Footing à courir 100% en endurance fondamentale. Le rythme doit être confortable. Adapte ton allure à la forme du jour pour que le ressenti de la séance reste vraiment facile.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "40 min à un rythme facile"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w05-s2",
+     "title": "Seuil 60",
+     "key": true,
+     "duration": "56 min",
+     "elevation": "",
+     "description": "Séance de seuil 60' EN COTE où tu vas enchaîner 4 répétitions de 5' à l'allure cible entrecoupées de 4' de footing lent pour récupérer et te laisser le temps de redescendre.",
+     "blocks": [
+      {
+       "label": "Échauffement",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "15 min à un rythme facile"
+        }
+       ]
+      },
+      {
+       "label": "Bloc principal",
+       "repeat": 4,
+       "steps": [
+        {
+         "name": "Seuil 60",
+         "detail": "5 min à un rythme soutenue en côte"
+        },
+        {
+         "name": "Endurance confort",
+         "detail": "4 min de récup. à un rythme détente"
+        }
+       ]
+      },
+      {
+       "label": "Retour au calme",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "5 min de récup. à un rythme facile"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w05-s3",
+     "title": "Sortie longue",
+     "key": true,
+     "duration": "1h10",
+     "elevation": "300 à 360 m",
+     "description": "Sortie longue à courir 100% en endurance fondamentale, comme pour les footings.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "1h10 à un rythme facile"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 6,
+   "start": "2027-01-11",
+   "sessions": [
+    {
+     "id": "w06-s1",
+     "title": "Endurance fondamentale",
+     "key": false,
+     "duration": "35 min",
+     "elevation": "",
+     "description": "Footing à courir 100% en endurance fondamentale. Le rythme doit être confortable. Adapte ton allure à la forme du jour pour que le ressenti de la séance reste vraiment facile.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "35 min à un rythme facile"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w06-s2",
+     "title": "Endurance fondamentale + lignes droites",
+     "key": false,
+     "duration": "35 min",
+     "elevation": "",
+     "description": "Footing à courir 100% en endurance fondamentale... voire plus lentement si tu en ressens le besoin. Les lignes droites (en option si tu te sens très fatigué(e)) sont à réaliser à une bonne allure et surtout avec une belle technique, on n'est pas sur des sprints ! Pour le temps de récupération, il est libre, prends le temps nécessaire entre 30\" et 1'.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "29 min à un rythme facile"
+        }
+       ]
+      },
+      {
+       "label": "Bloc principal",
+       "repeat": 6,
+       "steps": [
+        {
+         "name": "VO2max",
+         "detail": "15 sec à une intensité très élevée"
+        },
+        {
+         "name": "Endurance confort",
+         "detail": "45 sec de récup. à un rythme détente"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w06-s3",
+     "title": "Sortie longue",
+     "key": true,
+     "duration": "40 min",
+     "elevation": "170 à 210 m",
+     "description": "Sortie longue à courir 100% en endurance fondamentale, comme pour les footings.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "40 min à un rythme facile"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 7,
+   "start": "2027-01-18",
+   "sessions": [
+    {
+     "id": "w07-s1",
+     "title": "Endurance fondamentale",
+     "key": false,
+     "duration": "40 min",
+     "elevation": "",
+     "description": "Footing à courir 100% en endurance fondamentale. Le rythme doit être confortable. Adapte ton allure à la forme du jour pour que le ressenti de la séance reste vraiment facile.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "40 min à un rythme facile"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w07-s2",
+     "title": "VO2max",
+     "key": false,
+     "duration": "45 min",
+     "elevation": "",
+     "description": "Séance VMA EN COTE. Sur cette séance, tu enchaînes 6 fois 1' rapides et 1'30 lentes pour te laisser le temps de redescendre.",
+     "blocks": [
+      {
+       "label": "Échauffement",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "20 min à un rythme facile"
+        }
+       ]
+      },
+      {
+       "label": "Bloc principal",
+       "repeat": 6,
+       "steps": [
+        {
+         "name": "VO2max",
+         "detail": "1 min à une intensité très élevée en côte"
+        },
+        {
+         "name": "Endurance confort",
+         "detail": "1:30 min de récup. à un rythme détente"
+        }
+       ]
+      },
+      {
+       "label": "Retour au calme",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "10 min de récup. à un rythme facile"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w07-s3",
+     "title": "Sortie longue",
+     "key": false,
+     "duration": "1h10",
+     "elevation": "300 à 360 m",
+     "description": "Sortie longue à courir 100% en endurance fondamentale, comme pour les footings.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "1h10 à un rythme facile"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 8,
+   "start": "2027-01-25",
+   "sessions": [
+    {
+     "id": "w08-s1",
+     "title": "Endurance fondamentale",
+     "key": false,
+     "duration": "40 min",
+     "elevation": "",
+     "description": "Footing à courir 100% en endurance fondamentale. Le rythme doit être confortable. Adapte ton allure à la forme du jour pour que le ressenti de la séance reste vraiment facile.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "40 min à un rythme facile"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w08-s2",
+     "title": "VO2max",
+     "key": false,
+     "duration": "47 min",
+     "elevation": "",
+     "description": "Séance de 45/60 EN COTE. On enchaîne 10 fois 45\" intenses suivies de 1' de footing lent pour te laisser le temps de redescendre.",
+     "blocks": [
+      {
+       "label": "Échauffement",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "20 min à un rythme facile"
+        }
+       ]
+      },
+      {
+       "label": "Bloc principal",
+       "repeat": 10,
+       "steps": [
+        {
+         "name": "VO2max",
+         "detail": "45 sec à une intensité très élevée en côte"
+        },
+        {
+         "name": "Endurance confort",
+         "detail": "1 min de récup. à un rythme détente"
+        }
+       ]
+      },
+      {
+       "label": "Retour au calme",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "10 min de récup. à un rythme facile"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w08-s3",
+     "title": "Sortie longue & active",
+     "key": false,
+     "duration": "1h20",
+     "elevation": "340 à 420 m",
+     "description": "Sortie longue d'1h20 en endurance fondamentale avec un bloc actif FACULTATIF en deuxième moitié de sortie (en cas de fatigue excessive, douleur, envie...). Le bloc actif est composé de 3x10' à allure course, séparées par minimum 5' de récupération en endurance.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance confort",
+         "detail": "25 min à un rythme détente"
+        }
+       ]
+      },
+      {
+       "label": "Bloc principal",
+       "repeat": 3,
+       "steps": [
+        {
+         "name": "Allure course",
+         "detail": "10 min à une intensité cible"
+        },
+        {
+         "name": "Endurance confort",
+         "detail": "5 min à un rythme détente"
+        }
+       ]
+      },
+      {
+       "label": "Retour au calme",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "10 min de récup. à un rythme facile"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 9,
+   "start": "2027-02-01",
+   "sessions": [
+    {
+     "id": "w09-s1",
+     "title": "Endurance fondamentale",
+     "key": false,
+     "duration": "40 min",
+     "elevation": "",
+     "description": "Footing à courir 100% en endurance fondamentale. Le rythme doit être confortable. Adapte ton allure à la forme du jour pour que le ressenti de la séance reste vraiment facile.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "40 min à un rythme facile"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w09-s2",
+     "title": "VO2max",
+     "key": false,
+     "duration": "47 min",
+     "elevation": "",
+     "description": "Séance VMA EN COTE. Sur cette séance, tu enchaînes 7 fois 1' rapides et 1'30 lentes pour te laisser le temps de redescendre.",
+     "blocks": [
+      {
+       "label": "Échauffement",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "20 min à un rythme facile"
+        }
+       ]
+      },
+      {
+       "label": "Bloc principal",
+       "repeat": 7,
+       "steps": [
+        {
+         "name": "VO2max",
+         "detail": "1 min à une intensité très élevée en côte"
+        },
+        {
+         "name": "Endurance confort",
+         "detail": "1:30 min de récup. à un rythme détente"
+        }
+       ]
+      },
+      {
+       "label": "Retour au calme",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "10 min de récup. à un rythme facile"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w09-s3",
+     "title": "Sortie longue",
+     "key": false,
+     "duration": "1h30",
+     "elevation": "390 à 470 m",
+     "description": "Sortie longue à courir 100% en endurance fondamentale, comme pour les footings.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "1h30 à un rythme facile"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 10,
+   "start": "2027-02-08",
+   "sessions": [
+    {
+     "id": "w10-s1",
+     "title": "Endurance fondamentale",
+     "key": false,
+     "duration": "30 min",
+     "elevation": "",
+     "description": "Footing à courir 100% en endurance fondamentale. Le rythme doit être confortable. Adapte ton allure à la forme du jour pour que le ressenti de la séance reste vraiment facile.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "30 min à un rythme facile"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w10-s2",
+     "title": "Sprint",
+     "key": false,
+     "duration": "47 min",
+     "elevation": "",
+     "description": "Séance d'endurance de force où tu vas répéter 5 efforts de 30\" à très haute intensité séparés par 3' de récupération courues très lentement et/ou marchées entre les efforts.",
+     "blocks": [
+      {
+       "label": "Échauffement",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "20 min à un rythme facile"
+        }
+       ]
+      },
+      {
+       "label": "Bloc principal",
+       "repeat": 5,
+       "steps": [
+        {
+         "name": "Sprint",
+         "detail": "30 sec à une intensité maximale"
+        },
+        {
+         "name": "Endurance confort",
+         "detail": "3 min de récup. à un rythme détente"
+        }
+       ]
+      },
+      {
+       "label": "Retour au calme",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "10 min de récup. à un rythme facile"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w10-s3",
+     "title": "Sortie longue & active",
+     "key": false,
+     "duration": "1h40",
+     "elevation": "430 à 530 m",
+     "description": "Sortie longue d'1h40 en endurance fondamentale avec un bloc actif FACULTATIF en deuxième moitié de sortie (en cas de fatigue excessive, douleur, envie...). Le bloc actif est composé de 2x20' à allure course, séparées par minimum 5' de récupération en endurance.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance confort",
+         "detail": "40 min à un rythme détente"
+        }
+       ]
+      },
+      {
+       "label": "Bloc principal",
+       "repeat": 2,
+       "steps": [
+        {
+         "name": "Allure course",
+         "detail": "20 min à une intensité cible"
+        },
+        {
+         "name": "Endurance confort",
+         "detail": "5 min à un rythme détente"
+        }
+       ]
+      },
+      {
+       "label": "Retour au calme",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "10 min de récup. à un rythme facile"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 11,
+   "start": "2027-02-15",
+   "sessions": [
+    {
+     "id": "w11-s1",
+     "title": "Endurance fondamentale",
+     "key": false,
+     "duration": "40 min",
+     "elevation": "",
+     "description": "Footing à courir 100% en endurance fondamentale. Le rythme doit être confortable. Adapte ton allure à la forme du jour pour que le ressenti de la séance reste vraiment facile.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "40 min à un rythme facile"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w11-s2",
+     "title": "Seuil 60",
+     "key": false,
+     "duration": "57 min",
+     "elevation": "",
+     "description": "Séance de seuil 60' EN COTE où tu vas enchaîner 5 répétitions de 3' (dont la 1ère minute courue à plat) à l'allure cible entrecoupées de 2' de footing lent pour récupérer et te laisser le temps de redescendre.",
+     "blocks": [
+      {
+       "label": "Échauffement",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "20 min à un rythme facile"
+        }
+       ]
+      },
+      {
+       "label": "Bloc principal",
+       "repeat": 5,
+       "steps": [
+        {
+         "name": "Seuil 60",
+         "detail": "1 min à un rythme soutenue"
+        },
+        {
+         "name": "Seuil 60",
+         "detail": "2 min à un rythme soutenue en côte"
+        },
+        {
+         "name": "Endurance confort",
+         "detail": "2:30 min de récup. à un rythme détente"
+        }
+       ]
+      },
+      {
+       "label": "Retour au calme",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "10 min de récup. à un rythme facile"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w11-s3",
+     "title": "Sortie longue",
+     "key": false,
+     "duration": "50 min",
+     "elevation": "220 à 260 m",
+     "description": "Sortie longue à courir 100% en endurance fondamentale, comme pour les footings.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "50 min à un rythme facile"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 12,
+   "start": "2027-02-22",
+   "sessions": [
+    {
+     "id": "w12-s1",
+     "title": "Endurance fondamentale",
+     "key": false,
+     "duration": "30 min",
+     "elevation": "",
+     "description": "Footing à courir 100% en endurance fondamentale. Le rythme doit être confortable. Adapte ton allure à la forme du jour pour que le ressenti de la séance reste vraiment facile.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "30 min à un rythme facile"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w12-s2",
+     "title": "Endurance fondamentale + lignes droites",
+     "key": false,
+     "duration": "20 min",
+     "elevation": "",
+     "description": "Footing à courir 100% en endurance fondamentale... voire plus lentement si tu en ressens le besoin. Les lignes droites (en option si tu te sens très fatigué(e)) sont à réaliser à une bonne allure et surtout avec une belle technique, on n'est pas sur des sprints ! Pour le temps de récupération, il est libre, prends le temps nécessaire entre 30\" et 1'.",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Endurance Fondamentale",
+         "detail": "17 min à un rythme facile"
+        }
+       ]
+      },
+      {
+       "label": "Bloc principal",
+       "repeat": 3,
+       "steps": [
+        {
+         "name": "VO2max",
+         "detail": "15 sec à une intensité très élevée"
+        },
+        {
+         "name": "Endurance confort",
+         "detail": "45 sec de récup. à un rythme détente"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "w12-s3",
+     "title": "Jour de course",
+     "key": false,
+     "duration": "1h59 à 2h23",
+     "elevation": "600 m",
+     "description": "Aujourd'hui, place au plaisir et à l'engagement ! Sur ce type de format, le rythme est généralement soutenu du début à la fin. Attention toutefois à ne pas te laisser emporter par l'excitation du départ, surtout si le parcours commence par une montée. Reste relâché(e), cours à ton rythme et utilise intelligemment le terrain. Les montées, les descentes et les relances font partie intégrante de la course : accepte les variations d'effort et concentre-toi sur ce que tu peux contrôler. Fais-toi confiance et profite de chaque kilomètre !",
+     "blocks": [
+      {
+       "label": "",
+       "repeat": 1,
+       "steps": [
+        {
+         "name": "Allure course",
+         "detail": "1h59 à 2h23"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

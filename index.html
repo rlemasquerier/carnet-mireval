@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d2a3a">
+  <meta name="robots" content="noindex">
+  <title>Carnet d'entraînement</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d2a3a'/%3E%3Cpath d='M5 24 L12 12 L17 19 L21 14 L27 24Z' fill='%23ffb59b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero" id="hero"></section>
+    <nav class="weeks" id="weeks" aria-label="Semaines"></nav>
+    <div class="week-head">
+      <div>
+        <h2 id="week-title"></h2>
+        <div class="meta" id="week-meta"></div>
+      </div>
+      <div class="nav-btns">
+        <button id="prev" aria-label="Semaine précédente">‹</button>
+        <button id="next" aria-label="Semaine suivante">›</button>
+      </div>
+    </div>
+    <section class="sessions" id="sessions"></section>
+    <p class="foot">Les séances cochées sont gardées sur cet appareil.</p>
+  </main>
+
+  <dialog class="sheet" id="sheet"></dialog>
+
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
