@@ -1,5 +1,5 @@
-import { loadDone, setDone, clearDone, shared } from './status.js';
-import { esc, weekRange, profileSvg, zoneOf, ZONES, currentWeekIndex, daysUntil, parseDate, fmtDay, stepMinutes, flattenSteps } from './common.js';
+import { loadDone, setDone, clearDone, shared } from './status.js?v=3';
+import { esc, weekRange, profileSvg, zoneOf, ZONES, currentWeekIndex, daysUntil, parseDate, fmtDay, stepMinutes, flattenSteps } from './common.js?v=3';
 
 const $ = (id) => document.getElementById(id);
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
