@@ -1,5 +1,5 @@
-import { loadDone } from './status.js?v=3';
-import { esc, weekRange, profileSvg, addDays, parseDate } from './common.js?v=3';
+import { loadDone } from './status.js?v=4';
+import { esc, weekRange, profileSvg, addDays, parseDate } from './common.js?v=4';
 
 const $ = (id) => document.getElementById(id);
 const TOKEN_KEY = 'carnet:admin:token';
