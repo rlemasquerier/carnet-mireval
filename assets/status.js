@@ -4,7 +4,8 @@ import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
 const LOCAL_KEY = 'carnet:done:v1';
 const enabled = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 const base = `${SUPABASE_URL.replace(/\/$/, '')}/rest/v1/session_status`;
-const headers = { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json' };
+// Les nouvelles clés « sb_publishable_ » ne passent que dans l'en-tête apikey ; les anciennes clés anon (JWT) aussi en Bearer.
+const headers = { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json', ...(SUPABASE_ANON_KEY.startsWith('sb_') ? {} : { Authorization: `Bearer ${SUPABASE_ANON_KEY}` }) };
 
 function readLocal() {
   try { return JSON.parse(localStorage.getItem(LOCAL_KEY)) || {}; } catch { return {}; }
