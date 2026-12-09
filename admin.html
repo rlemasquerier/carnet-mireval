@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Backoffice · Carnet d'entraînement</title>
-  <link rel="stylesheet" href="assets/style.css?v=4">
-  <link rel="stylesheet" href="assets/admin.css?v=4">
+  <link rel="stylesheet" href="assets/style.css?v=5">
+  <link rel="stylesheet" href="assets/admin.css?v=5">
 </head>
 <body>
   <header class="bar">
@@ -14,21 +14,17 @@
     <span id="status" class="status">Non connecté</span>
     <span class="spacer"></span>
     <a href="./" target="_blank" rel="noopener">Voir le site ↗</a>
+    <button class="btn small" id="logout" hidden>Déconnexion</button>
   </header>
 
   <section class="connect" id="connect">
-    <h2>Connexion GitHub</h2>
-    <p>Les modifications sont enregistrées en commitant <code>plan.json</code> dans le dépôt. Il faut un <em>fine-grained token</em> limité à ce dépôt, avec la permission <b>Contents : Read and write</b>. Il reste dans ce navigateur uniquement.</p>
-    <div class="row">
-      <label>Dépôt <input id="repo" placeholder="propriétaire/dépôt"></label>
-      <label>Branche <input id="branch" value="main"></label>
-    </div>
-    <label>Token <input id="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
-    <label class="inline"><input type="checkbox" id="remember"> Se souvenir du token sur cet appareil</label>
-    <div class="row">
-      <button class="btn primary" id="load">Charger le plan</button>
-      <button class="btn" id="load-local">Travailler hors ligne (plan publié, export JSON)</button>
-    </div>
+    <h2>Connexion</h2>
+    <p>Connecte-toi avec ton compte admin Supabase. Les modifications sont enregistrées directement dans la base.</p>
+    <form id="login-form" class="connect-form">
+      <label>E-mail <input id="email" type="email" autocomplete="username" required></label>
+      <label>Mot de passe <input id="password" type="password" autocomplete="current-password" required></label>
+      <div class="row"><button class="btn primary" type="submit" id="login">Se connecter</button></div>
+    </form>
     <p class="err" id="connect-err"></p>
   </section>
 
@@ -41,9 +37,9 @@
     <span id="dirty">Aucune modification</span>
     <span class="spacer"></span>
     <button class="btn" id="export">Exporter JSON</button>
-    <button class="btn primary" id="save">Publier</button>
+    <button class="btn primary" id="save">Enregistrer</button>
   </footer>
 
-  <script type="module" src="assets/admin.js?v=4"></script>
+  <script type="module" src="assets/admin.js?v=5"></script>
 </body>
 </html>

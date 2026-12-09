@@ -96,3 +96,21 @@ export function daysUntil(iso, today = new Date()) {
   const t = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   return Math.round((parseDate(iso) - t) / 86400000);
 }
+
+export function sessionMinutes(session) {
+  return flattenSteps(session).reduce((a, st) => a + stepMinutes(st.detail), 0);
+}
+
+// "220 à 260 m" → 240 (milieu de la fourchette), "600 m" → 600, vide → 0
+export function sessionElevation(session) {
+  const nums = (session.elevation || '').match(/\d+/g);
+  if (!nums) return 0;
+  const n = nums.map(Number);
+  return n.length > 1 ? (n[0] + n[1]) / 2 : n[0];
+}
+
+export function fmtMinutes(m) {
+  m = Math.round(m);
+  const h = Math.floor(m / 60), r = m % 60;
+  return h ? `${h}h${String(r).padStart(2, '0')}` : `${r} min`;
+}

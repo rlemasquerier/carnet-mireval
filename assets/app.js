@@ -1,5 +1,6 @@
-import { loadDone, setDone, clearDone } from './status.js?v=4';
-import { esc, weekRange, profileSvg, zoneOf, ZONES, currentWeekIndex, daysUntil, parseDate, fmtDay, stepMinutes, flattenSteps } from './common.js?v=4';
+import { loadDone, setDone, clearDone } from './status.js?v=5';
+import { loadPlan } from './db.js?v=5';
+import { esc, weekRange, profileSvg, zoneOf, ZONES, currentWeekIndex, daysUntil, parseDate, fmtDay, stepMinutes, flattenSteps, sessionMinutes, sessionElevation, fmtMinutes } from './common.js?v=5';
 
 const $ = (id) => document.getElementById(id);
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -7,6 +8,7 @@ const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width=
 let plan;
 let weekIdx = 0;
 let done = {};
+let view = 'plan';
 
 async function toggle(id) {
   const was = done[id];
@@ -125,13 +127,106 @@ function openSession(id) {
   if (!sheet.open) sheet.showModal();
 }
 
+// ---------- Volume ----------
+function weekVolumes() {
+  return plan.weeks.map((w) => {
+    const v = { planMin: 0, doneMin: 0, planElev: 0, doneElev: 0 };
+    for (const s of w.sessions) {
+      const m = sessionMinutes(s), e = sessionElevation(s);
+      v.planMin += m; v.planElev += e;
+      if (done[s.id]) { v.doneMin += m; v.doneElev += e; }
+    }
+    return v;
+  });
+}
+
+function niceMax(v) {
+  if (v <= 0) return 1;
+  const p = 10 ** Math.floor(Math.log10(v));
+  return [1, 2, 2.5, 5, 10].map((k) => k * p).find((x) => x >= v);
+}
+
+function volChart(vols, planKey, doneKey, color, fmt) {
+  const W = 600, H = 220, top = 26, bottom = 30, left = 4;
+  const n = vols.length;
+  const max = niceMax(Math.max(...vols.map((v) => v[planKey]), 1));
+  const slot = (W - left) / n;
+  const bw = Math.min(34, slot * 0.66);
+  const y = (val) => top + (H - top - bottom) * (1 - val / max);
+  const now = plan.weeks.findIndex((w) => { const t = new Date(); const st = parseDate(w.start); return t >= st && t < new Date(st.getFullYear(), st.getMonth(), st.getDate() + 7); });
+  let out = `<svg class="vol-chart" viewBox="0 0 ${W} ${H}" role="img">`;
+  out += `<line x1="0" x2="${W}" y1="${H - bottom}" y2="${H - bottom}" stroke="var(--line)"/>`;
+  vols.forEach((v, i) => {
+    const cx = left + slot * i + slot / 2;
+    const x = cx - bw / 2;
+    out += `<rect class="planned" x="${x}" y="${y(v[planKey])}" width="${bw}" height="${H - bottom - y(v[planKey])}" rx="4"><title>Prévu : ${fmt(v[planKey])}</title></rect>`;
+    if (v[doneKey] > 0) {
+      out += `<rect x="${x}" y="${y(v[doneKey])}" width="${bw}" height="${H - bottom - y(v[doneKey])}" rx="4" fill="${color}"><title>Fait : ${fmt(v[doneKey])}</title></rect>`;
+      out += `<text x="${cx}" y="${y(v[doneKey]) - 6}" text-anchor="middle" style="font-size:15px;fill:var(--ink);font-weight:600">${fmt(v[doneKey], true)}</text>`;
+    }
+    out += `<text x="${cx}" y="${H - 9}" text-anchor="middle" style="font-size:15px;${i === now ? 'fill:var(--accent);font-weight:700' : ''}">S${i + 1}</text>`;
+  });
+  return out + '</svg>';
+}
+
+function renderVolume() {
+  const vols = weekVolumes();
+  const sum = (k) => vols.reduce((a, v) => a + v[k], 0);
+  const T = { planMin: sum('planMin'), doneMin: sum('doneMin'), planElev: sum('planElev'), doneElev: sum('doneElev') };
+  const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
+  const shortMin = (m, compact) => { m = Math.round(m); if (!compact) return fmtMinutes(m); const h = Math.floor(m / 60); return h ? `${h}h${String(m % 60).padStart(2, '0')}` : `${m}'`; };
+  const m = (e) => `${Math.round(e)} m`;
+  const now = plan.weeks.findIndex((w) => { const t = new Date(); const st = parseDate(w.start); return t >= st && t < new Date(st.getFullYear(), st.getMonth(), st.getDate() + 7); });
+  $('view-volume').innerHTML = `
+    <div class="vol-totals">
+      <div class="vol-total"><small>Temps couru</small><b>${fmtMinutes(T.doneMin)}</b> <span>/ ${fmtMinutes(T.planMin)}</span>
+        <div class="bar"><i style="width:${pct(T.doneMin, T.planMin)}%;background:var(--accent)"></i></div></div>
+      <div class="vol-total"><small>Dénivelé</small><b>${m(T.doneElev)}</b> <span>/ ${m(T.planElev)}</span>
+        <div class="bar"><i style="width:${pct(T.doneElev, T.planElev)}%;background:var(--ok)"></i></div></div>
+    </div>
+    <div class="vol-card">
+      <h3>Temps par semaine <small>séances cochées</small></h3>
+      ${volChart(vols, 'planMin', 'doneMin', 'var(--accent)', shortMin)}
+      <div class="vol-legend"><span><i style="background:var(--accent)"></i>Fait</span><span><i style="background:#ece5d6"></i>Prévu</span></div>
+    </div>
+    <div class="vol-card">
+      <h3>Dénivelé par semaine <small>milieu des fourchettes du plan</small></h3>
+      ${volChart(vols, 'planElev', 'doneElev', 'var(--ok)', (e) => `${Math.round(e)}`)}
+      <div class="vol-legend"><span><i style="background:var(--ok)"></i>Fait (m D+)</span><span><i style="background:#ece5d6"></i>Prévu</span></div>
+    </div>
+    <div class="vol-card">
+      <table class="vol-table">
+        <thead><tr><th>Semaine</th><th class="num">Temps</th><th class="num">D+</th></tr></thead>
+        <tbody>${vols.map((v, i) => `
+          <tr class="${i === now ? 'now' : ''}">
+            <td>S${i + 1} <span class="muted">${esc(weekRange(plan.weeks[i]))}</span></td>
+            <td class="num">${fmtMinutes(v.doneMin)} <span class="muted">/ ${fmtMinutes(v.planMin)}</span></td>
+            <td class="num">${m(v.doneElev)} <span class="muted">/ ${m(v.planElev)}</span></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function setView(v) {
+  view = v;
+  $('tab-plan').setAttribute('aria-selected', v === 'plan');
+  $('tab-volume').setAttribute('aria-selected', v === 'volume');
+  $('view-plan').hidden = v !== 'plan';
+  $('view-volume').hidden = v !== 'volume';
+  render();
+}
+
 function render() {
   renderHero();
+  if (view === 'volume') { renderVolume(); return; }
   renderWeeks();
   renderWeek();
 }
 
 function bind() {
+  $('tab-plan').onclick = () => setView('plan');
+  $('tab-volume').onclick = () => setView('volume');
   $('weeks').addEventListener('click', (e) => {
     const b = e.target.closest('.wk');
     if (b) { weekIdx = Number(b.dataset.i); render(); }
@@ -152,8 +247,7 @@ function bind() {
 }
 
 async function main() {
-  const res = await fetch(`plan.json?t=${Date.now()}`, { cache: 'no-store' });
-  plan = await res.json();
+  plan = await loadPlan();
   try { done = await loadDone(); } catch (err) { console.error(err); }
   weekIdx = currentWeekIndex(plan);
   bind();

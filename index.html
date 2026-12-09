@@ -12,6 +12,11 @@
 <body>
   <main class="wrap">
     <section class="hero" id="hero"></section>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-plan" aria-selected="true">Séances</button>
+      <button role="tab" id="tab-volume" aria-selected="false">Volume</button>
+    </div>
+    <div id="view-plan">
     <nav class="weeks" id="weeks" aria-label="Semaines"></nav>
     <div class="week-head">
       <div>
@@ -24,10 +29,12 @@
       </div>
     </div>
     <section class="sessions" id="sessions"></section>
+    </div>
+    <section id="view-volume" class="volume" hidden></section>
   </main>
 
   <dialog class="sheet" id="sheet"></dialog>
 
-  <script type="module" src="assets/app.js?v=4"></script>
+  <script type="module" src="assets/app.js?v=5"></script>
 </body>
 </html>

@@ -15,7 +15,7 @@ drop policy if exists "cocher" on public.session_status;
 drop policy if exists "recocher" on public.session_status;
 drop policy if exists "decocher" on public.session_status;
 
-create policy "lecture publique" on public.session_status for select to anon using (true);
+create policy "lecture publique" on public.session_status for select to anon, authenticated using (true);
 create policy "cocher" on public.session_status for insert to anon
   with check (session_id ~ '^[A-Za-z0-9_-]{1,40}$');
 create policy "recocher" on public.session_status for update to anon

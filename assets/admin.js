@@ -1,69 +1,32 @@
-import { loadDone } from './status.js?v=4';
-import { esc, weekRange, profileSvg, addDays, parseDate } from './common.js?v=4';
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=5';
+import { assemblePlan } from './db.js?v=5';
+import { loadDone } from './status.js?v=5';
+import { esc, weekRange, profileSvg, addDays, parseDate } from './common.js?v=5';
 
 const $ = (id) => document.getElementById(id);
-const TOKEN_KEY = 'carnet:admin:token';
-const REPO_KEY = 'carnet:admin:repo';
+const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 let plan = null;
-let sha = null; // sha de plan.json sur GitHub (null = mode hors ligne)
 let sel = { type: 'goal' };
 let dirty = false;
 let done = {};
+let bound = false;
 
-// ---------- GitHub ----------
-function guessRepo() {
-  const saved = localStorage.getItem(REPO_KEY);
-  if (saved) return saved;
-  const m = location.hostname.match(/^([^.]+)\.github\.io$/);
-  const seg = location.pathname.split('/').filter(Boolean)[0];
-  return m && seg && !seg.endsWith('.html') ? `${m[1]}/${seg}` : '';
+// ---------- Supabase ----------
+async function loadAdminPlan() {
+  const [g, w, s] = await Promise.all([
+    sb.from('plan_goal').select('*').eq('id', 1).maybeSingle(),
+    sb.from('weeks').select('*'),
+    sb.from('sessions').select('*'),
+  ]);
+  for (const r of [g, w, s]) if (r.error) throw new Error(r.error.message);
+  plan = assemblePlan(g.data, w.data, s.data);
 }
 
-function b64ToUtf8(b64) {
-  const bin = atob(b64.replace(/\n/g, ''));
-  return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
-}
-function utf8ToB64(str) {
-  const bytes = new TextEncoder().encode(str);
-  let bin = '';
-  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return btoa(bin);
-}
-
-async function gh(path, opts = {}) {
-  const res = await fetch(`https://api.github.com/repos/${$('repo').value.trim()}/${path}`, {
-    ...opts,
-    headers: {
-      Accept: 'application/vnd.github+json',
-      Authorization: `Bearer ${$('token').value.trim()}`,
-      'X-GitHub-Api-Version': '2022-11-28',
-      ...(opts.body ? { 'Content-Type': 'application/json' } : {}),
-    },
-  });
-  const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(`${res.status} ${body.message || res.statusText}`);
-  return body;
-}
-
-async function loadRemote() {
-  const branch = $('branch').value.trim() || 'main';
-  const f = await gh(`contents/plan.json?ref=${encodeURIComponent(branch)}`);
-  sha = f.sha;
-  plan = JSON.parse(b64ToUtf8(f.content));
-}
-
-async function saveRemote() {
-  const branch = $('branch').value.trim() || 'main';
-  plan.updatedAt = new Date().toISOString().slice(0, 10);
-  const body = {
-    message: `Mise à jour du plan (${plan.updatedAt})`,
-    content: utf8ToB64(JSON.stringify(plan, null, 1) + '\n'),
-    sha,
-    branch,
-  };
-  const r = await gh('contents/plan.json', { method: 'PUT', body: JSON.stringify(body) });
-  sha = r.content.sha;
+async function savePlan() {
+  const { error } = await sb.rpc('save_plan', { payload: plan });
+  if (error) throw new Error(error.message);
 }
 
 // ---------- état ----------
@@ -257,15 +220,15 @@ function bindEditor() {
     URL.revokeObjectURL(a.href);
   };
   $('save').onclick = async () => {
-    if (!sha) { alert('Mode hors ligne : utilise « Exporter JSON » puis remplace plan.json dans le dépôt.'); return; }
     $('save').disabled = true;
-    $('dirty').textContent = 'Publication…';
+    $('dirty').textContent = 'Enregistrement…';
     try {
-      await saveRemote();
-      markClean('Publié ✓ (le site se met à jour en ~1 min)');
+      await savePlan();
+      await loadAdminPlan(); // récupère les identifiants des nouvelles semaines
+      markClean('Enregistré ✓ (visible tout de suite sur le site)');
+      render();
     } catch (err) {
       $('dirty').textContent = `Échec : ${err.message}`;
-      if (String(err.message).startsWith('409')) $('dirty').textContent += ' — le fichier a changé ailleurs, recharge la page.';
     } finally {
       $('save').disabled = false;
     }
@@ -276,35 +239,51 @@ function startEditor(statusText) {
   $('connect').hidden = true;
   $('editor').hidden = false;
   $('savebar').hidden = false;
+  $('logout').hidden = false;
   $('status').textContent = statusText;
-  bindEditor();
+  if (!bound) { bindEditor(); bound = true; }
   render();
   loadDone().then((d) => { done = d; renderTree(); }).catch(() => {});
 }
 
-// ---------- démarrage ----------
-$('repo').value = guessRepo();
-const savedToken = localStorage.getItem(TOKEN_KEY);
-if (savedToken) { $('token').value = savedToken; $('remember').checked = true; }
+function showLogin(msg = '') {
+  $('connect').hidden = false;
+  $('editor').hidden = true;
+  $('savebar').hidden = true;
+  $('logout').hidden = true;
+  $('status').textContent = 'Non connecté';
+  $('connect-err').textContent = msg;
+}
 
-$('load').onclick = async () => {
+async function enter(session) {
+  const { data: me, error } = await sb.from('admins').select('user_id').eq('user_id', session.user.id).maybeSingle();
+  if (error || !me) { showLogin(`Le compte ${session.user.email} n'a pas les droits d'admin.`); return; }
+  await loadAdminPlan();
+  startEditor(`Connecté · ${session.user.email}`);
+}
+
+$('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
   $('connect-err').textContent = '';
+  $('login').disabled = true;
   try {
-    await loadRemote();
-    localStorage.setItem(REPO_KEY, $('repo').value.trim());
-    if ($('remember').checked) localStorage.setItem(TOKEN_KEY, $('token').value.trim());
-    else localStorage.removeItem(TOKEN_KEY);
-    startEditor(`Connecté · ${$('repo').value.trim()}`);
+    const { data, error } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
+    if (error) throw error;
+    $('password').value = '';
+    await enter(data.session);
   } catch (err) {
-    $('connect-err').textContent = `Impossible de charger plan.json : ${err.message}`;
+    $('connect-err').textContent = `Connexion impossible : ${err.message}`;
+  } finally {
+    $('login').disabled = false;
   }
+});
+
+$('logout').onclick = async () => {
+  if (dirty && !confirm('Des modifications ne sont pas enregistrées. Se déconnecter quand même ?')) return;
+  await sb.auth.signOut();
+  dirty = false;
+  showLogin();
 };
-$('load-local').onclick = async () => {
-  try {
-    plan = await (await fetch(`plan.json?t=${Date.now()}`, { cache: 'no-store' })).json();
-    sha = null;
-    startEditor('Hors ligne · export manuel');
-  } catch (err) {
-    $('connect-err').textContent = err.message;
-  }
-};
+
+const { data: { session } } = await sb.auth.getSession();
+if (session) enter(session).catch((err) => showLogin(err.message));

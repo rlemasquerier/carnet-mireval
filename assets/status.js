@@ -1,5 +1,5 @@
 // État « faite » des séances : Supabase si configuré, sinon localStorage.
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=4';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=5';
 
 const LOCAL_KEY = 'carnet:done:v1';
 const enabled = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
