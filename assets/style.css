@@ -153,3 +153,19 @@ dialog.sheet::backdrop { background: rgba(29,42,58,.45); backdrop-filter: blur(2
 .foot { margin-top: 28px; text-align: center; font-size: 13px; color: var(--muted); }
 .foot a { color: inherit; }
 .empty { padding: 40px 0; text-align: center; color: var(--muted); }
+
+/* Le SVG du profil a un viewBox large : sans largeur explicite, il prend 600px et déborde sur mobile. */
+.profile { display: block; width: 100%; max-width: 100%; }
+.session > *, .sheet-inner > *, .sheet-top > div { min-width: 0; }
+.desc, .step span, .step b { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  dialog.sheet { width: 100%; max-width: 100%; max-height: 90dvh; }
+  .sheet-inner { padding: 16px 14px 20px; gap: 14px; }
+  .sheet-top h2 { font-size: 22px; }
+  .big-profile .profile { height: 64px; }
+  .week-head { flex-wrap: wrap; }
+  .week-head .meta { white-space: normal; }
+  .hero { padding: 18px 16px 14px; }
+  .hero h1 { font-size: 24px; }
+  .countdown b { font-size: 32px; }
+}
