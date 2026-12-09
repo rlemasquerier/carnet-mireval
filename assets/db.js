@@ -1,5 +1,5 @@
 // Lecture du plan depuis Supabase (clé publique, lecture seule).
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=5';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=6';
 
 const rest = `${SUPABASE_URL.replace(/\/$/, '')}/rest/v1`;
 const headers = {

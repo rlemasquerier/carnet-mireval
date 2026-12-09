@@ -1,6 +1,6 @@
-import { loadDone, setDone, clearDone } from './status.js?v=5';
-import { loadPlan } from './db.js?v=5';
-import { esc, weekRange, profileSvg, zoneOf, ZONES, currentWeekIndex, daysUntil, parseDate, fmtDay, stepMinutes, flattenSteps, sessionMinutes, sessionElevation, fmtMinutes } from './common.js?v=5';
+import { loadDone, setDone, clearDone } from './status.js?v=6';
+import { loadPlan } from './db.js?v=6';
+import { esc, weekRange, profileSvg, zoneOf, ZONES, currentWeekIndex, daysUntil, parseDate, fmtDay, stepMinutes, flattenSteps, sessionMinutes, sessionElevation, fmtMinutes } from './common.js?v=6';
 
 const $ = (id) => document.getElementById(id);
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
