@@ -33,3 +33,9 @@ GitHub Pages depuis `main`, à la racine. Après une modification de JS ou CSS, 
 python3 -m http.server 8000
 # http://localhost:8000
 ```
+
+## Format des étapes
+
+La durée d'une étape (profil et volume) est lue dans son texte :
+- en temps : `15 min`, `2:30 min`, `45 sec`, `1h10` ;
+- en distance avec une allure : `1 200 m en 5'18" (4'25/km · 13,6 km/h · 53" au 200 m)`.
