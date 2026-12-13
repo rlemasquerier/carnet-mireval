@@ -7,34 +7,56 @@
   <meta name="robots" content="noindex">
   <title>Carnet d'entraînement</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d2a3a'/%3E%3Cpath d='M5 24 L12 12 L17 19 L21 14 L27 24Z' fill='%23ffb59b'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/style.css?v=6">
+  <link rel="stylesheet" href="assets/style.css?v=7">
 </head>
 <body>
-  <main class="wrap">
-    <section class="hero" id="hero"></section>
+  <main class="wrap is-loading" aria-busy="true">
+    <section class="hero" id="hero">
+      <div><i class="sk sk-dark" style="width:150px;height:10px"></i><i class="sk sk-dark" style="width:210px;height:28px;margin-top:10px"></i></div>
+      <div class="countdown"><i class="sk sk-dark" style="width:78px;height:38px;margin-left:auto"></i></div>
+      <div class="facts"><i class="sk sk-dark" style="width:190px;height:12px"></i></div>
+      <div class="progress"></div>
+      <div class="progress-label"><i class="sk sk-dark" style="width:120px;height:10px"></i></div>
+    </section>
     <div class="tabs" role="tablist">
       <button role="tab" id="tab-plan" aria-selected="true">Séances</button>
       <button role="tab" id="tab-volume" aria-selected="false">Volume</button>
     </div>
     <div id="view-plan">
-    <nav class="weeks" id="weeks" aria-label="Semaines"></nav>
+    <nav class="weeks" id="weeks" aria-label="Semaines"><div class="wk skel-wk" aria-hidden="true"><i class="sk" style="width:46px;height:9px"></i><i class="sk" style="width:24px;height:14px;margin-top:6px"></i><i class="sk" style="width:30px;height:7px;margin-top:7px"></i></div><div class="wk skel-wk" aria-hidden="true"><i class="sk" style="width:46px;height:9px"></i><i class="sk" style="width:24px;height:14px;margin-top:6px"></i><i class="sk" style="width:30px;height:7px;margin-top:7px"></i></div><div class="wk skel-wk" aria-hidden="true"><i class="sk" style="width:46px;height:9px"></i><i class="sk" style="width:24px;height:14px;margin-top:6px"></i><i class="sk" style="width:30px;height:7px;margin-top:7px"></i></div><div class="wk skel-wk" aria-hidden="true"><i class="sk" style="width:46px;height:9px"></i><i class="sk" style="width:24px;height:14px;margin-top:6px"></i><i class="sk" style="width:30px;height:7px;margin-top:7px"></i></div><div class="wk skel-wk" aria-hidden="true"><i class="sk" style="width:46px;height:9px"></i><i class="sk" style="width:24px;height:14px;margin-top:6px"></i><i class="sk" style="width:30px;height:7px;margin-top:7px"></i></div><div class="wk skel-wk" aria-hidden="true"><i class="sk" style="width:46px;height:9px"></i><i class="sk" style="width:24px;height:14px;margin-top:6px"></i><i class="sk" style="width:30px;height:7px;margin-top:7px"></i></div><div class="wk skel-wk" aria-hidden="true"><i class="sk" style="width:46px;height:9px"></i><i class="sk" style="width:24px;height:14px;margin-top:6px"></i><i class="sk" style="width:30px;height:7px;margin-top:7px"></i></div></nav>
     <div class="week-head">
       <div>
-        <h2 id="week-title"></h2>
-        <div class="meta" id="week-meta"></div>
+        <h2 id="week-title"><i class="sk" style="width:130px;height:22px"></i></h2>
+        <div class="meta" id="week-meta"><i class="sk" style="width:220px;height:11px;margin-top:6px"></i></div>
       </div>
       <div class="nav-btns">
         <button id="prev" aria-label="Semaine précédente">‹</button>
         <button id="next" aria-label="Semaine suivante">›</button>
       </div>
     </div>
-    <section class="sessions" id="sessions"></section>
+    <section class="sessions" id="sessions">
+      <div class="session skel-card" aria-hidden="true">
+        <div><i class="sk sk-line" style="width:70px"></i><i class="sk sk-title" style="width:58%"></i><i class="sk sk-line" style="width:90px"></i></div>
+        <i class="sk sk-check"></i>
+        <div class="sk-profile"><i class="sk" style="flex:1;height:30%"></i></div>
+      </div>
+      <div class="session skel-card" aria-hidden="true">
+        <div><i class="sk sk-line" style="width:70px"></i><i class="sk sk-title" style="width:34%"></i><i class="sk sk-line" style="width:90px"></i></div>
+        <i class="sk sk-check"></i>
+        <div class="sk-profile"><i class="sk" style="flex:3;height:30%"></i><i class="sk" style="flex:1.2;height:80%"></i><i class="sk" style="flex:1;height:45%"></i><i class="sk" style="flex:1.2;height:80%"></i><i class="sk" style="flex:1;height:45%"></i><i class="sk" style="flex:1.2;height:80%"></i><i class="sk" style="flex:1;height:45%"></i><i class="sk" style="flex:1;height:30%"></i></div>
+      </div>
+      <div class="session skel-card" aria-hidden="true">
+        <div><i class="sk sk-line" style="width:70px"></i><i class="sk sk-title" style="width:46%"></i><i class="sk sk-line" style="width:90px"></i></div>
+        <i class="sk sk-check"></i>
+        <div class="sk-profile"><i class="sk" style="flex:1;height:30%"></i></div>
+      </div>
+    </section>
     </div>
     <section id="view-volume" class="volume" hidden></section>
   </main>
 
   <dialog class="sheet" id="sheet"></dialog>
 
-  <script type="module" src="assets/app.js?v=6"></script>
+  <script type="module" src="assets/app.js?v=7"></script>
 </body>
 </html>

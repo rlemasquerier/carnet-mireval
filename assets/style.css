@@ -199,3 +199,24 @@ dialog.sheet::backdrop { background: rgba(29,42,58,.45); backdrop-filter: blur(2
 .vol-table td.num, .vol-table th.num { text-align: right; white-space: nowrap; }
 .vol-table tr.now td { font-weight: 600; }
 .vol-table .muted { color: var(--muted); font-weight: 400; }
+
+/* Squelette de chargement */
+.sk {
+  display: block; border-radius: 6px; height: 12px;
+  background: linear-gradient(90deg, #ebe4d6 0%, #f6f1e7 40%, #ebe4d6 80%) 0 0 / 300% 100%;
+  animation: sk-shimmer 1.4s ease-in-out infinite;
+}
+.sk-dark { background: linear-gradient(90deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.18) 40%, rgba(255,255,255,.08) 80%) 0 0 / 300% 100%; }
+.sk-line { height: 10px; margin-bottom: 8px; }
+.sk-title { height: 20px; margin-bottom: 10px; }
+.sk-check { width: 40px; height: 40px; border-radius: 50%; }
+.sk-profile { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 2px; height: 34px; }
+.sk-profile .sk { height: auto; border-radius: 2px; }
+.skel-wk { pointer-events: none; }
+.skel-card { pointer-events: none; }
+.skel-card:nth-child(2) .sk { animation-delay: .12s; }
+.skel-card:nth-child(3) .sk { animation-delay: .24s; }
+.is-loading .tabs, .is-loading .nav-btns { opacity: .45; pointer-events: none; }
+.is-loading .progress { background: rgba(255,255,255,.08); }
+@keyframes sk-shimmer { 0% { background-position: 100% 0; } 100% { background-position: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
