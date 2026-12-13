@@ -1,8 +1,8 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=8';
-import { assemblePlan } from './db.js?v=8';
-import { loadDone } from './status.js?v=8';
-import { esc, weekRange, profileSvg, addDays, parseDate } from './common.js?v=8';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=9';
+import { assemblePlan } from './db.js?v=9';
+import { loadDone } from './status.js?v=9';
+import { esc, weekRange, profileSvg, addDays, parseDate } from './common.js?v=9';
 
 const $ = (id) => document.getElementById(id);
 const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -128,7 +128,7 @@ function renderPane() {
       <button class="btn" data-act="session-down">Descendre la séance</button>
       <button class="btn danger" data-act="session-del">Supprimer la séance</button>
     </div>
-    <p style="color:var(--muted);font-size:13px;margin:0">Astuce : l'intensité (couleurs du profil) est déduite des mots « facile », « détente », « modéré », « soutenu », « intensité cible », « très élevée », « maximale ». La durée vient de « 15 min », « 2:30 min », « 45 sec » ou « 1h10 ».</p>`;
+    <p style="color:var(--muted);font-size:13px;margin:0">Astuce : l'intensité (couleurs du profil) est déduite des mots « facile », « détente », « modéré », « soutenu », « intensité cible », « très élevée », « maximale ». La durée vient de « 15 min », « 2:30 min », « 45 sec », « 1h10 », ou d'une distance avec une allure : « 1 150 m à 4'25/km ».</p>`;
 }
 
 function render() {

@@ -26,6 +26,14 @@ export function weekRange(week) {
 export function stepMinutes(detail) {
   const s = (detail || '').toLowerCase();
   let m;
+  // Étape en distance avec une allure : "1 150 m à 4'25/km", "1,2 km à 3'55/km"
+  const pace = s.match(/(\d+)'\s*(\d+)?"?\s*\/\s*km/);
+  const km = s.match(/(\d+(?:[.,]\d+)?)\s*km\b/);
+  const meters = s.match(/(\d+(?:[ \u00a0\u202f]\d{3})*)\s*m\b/);
+  if (pace && (km || meters)) {
+    const dist = km ? Number(km[1].replace(',', '.')) : Number(meters[1].replace(/\D/g, '')) / 1000;
+    return dist * (Number(pace[1]) + Number(pace[2] || 0) / 60);
+  }
   if ((m = s.match(/(\d+)\s*h\s*(\d+)?/))) return Number(m[1]) * 60 + Number(m[2] || 0);
   if ((m = s.match(/(\d+):(\d+)\s*min/))) return Number(m[1]) + Number(m[2]) / 60;
   if ((m = s.match(/(\d+)\s*sec/))) return Number(m[1]) / 60;
