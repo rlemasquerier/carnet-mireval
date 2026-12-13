@@ -1,8 +1,8 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=9';
-import { assemblePlan } from './db.js?v=9';
-import { loadDone } from './status.js?v=9';
-import { esc, weekRange, profileSvg, addDays, parseDate } from './common.js?v=9';
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js?v=10';
+import { assemblePlan } from './db.js?v=10';
+import { loadDone } from './status.js?v=10';
+import { esc, weekRange, profileSvg, addDays, parseDate } from './common.js?v=10';
 
 const $ = (id) => document.getElementById(id);
 const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
